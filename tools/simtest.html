@@ -159,6 +159,14 @@ const feet=p=>p.y+p.h*FOOT;
   check('クリックで跳ねて吹き出しが出る', pet.state==='jump' && pet.vy<0 && shadowBubble,
         'state='+pet.state+' vy='+pet.vy.toFixed(0)+' bubble='+shadowBubble);
 
+  const shown=c=>getComputedStyle(pet.el.querySelector(c)).display!=='none';
+  const happy=shown('.eye-happy')&&!shown('.eye-open');
+  const heartAnim=getComputedStyle(pet.hearts.firstChild).animationName;
+  step(pet,2);
+  check('なでると目を細めてハートが出て、やがて戻る',
+        happy && heartAnim==='moru-heart' && !shown('.eye-happy') && !pet.el.classList.contains('petted'),
+        'happy='+happy+' heart='+heartAnim);
+
   // 8) 設定変更が反映される
   pet.applySettings(Object.assign({},STUB,{size:100,color:'tricolor',accessory:'crown'}));
   check('設定変更で描き直される', pet.h===100 && pet.el.querySelector('.acc-crown')!==null,

@@ -7,7 +7,7 @@
     agouti:   { body: '#8a6844', shade: '#6d5033', inner: '#c69a7a', outline: '#2e1d10', paw: '#dfa88a', pawShade: '#bd8a6d', patches: [['belly', '#cbb18d']] },
     cream:    { body: '#f0d7a8', shade: '#dcbe86', inner: '#f6c6ab', outline: '#7d5a33', paw: '#f7c3a6', pawShade: '#dda88b', patches: [['face', '#fdf3e0']] },
     white:    { body: '#f8f3ea', shade: '#e4dbcd', inner: '#f3bfa8', outline: '#9a8a74', paw: '#f5c2ab', pawShade: '#dba78f', patches: [] },
-    black:    { body: '#423931', shade: '#2f2823', inner: '#8d6a5c', outline: '#1a1512', paw: '#a5796a', pawShade: '#8a6355', patches: [['face', '#efe7dc']] },
+    black:    { body: '#423931', shade: '#2f2823', inner: '#8d6a5c', outline: '#1a1512', paw: '#a5796a', pawShade: '#8a6355', eyeLine: '#f0dfd0', patches: [['face', '#efe7dc']] },
     tricolor: { body: '#c9793f', shade: '#a75f2d', inner: '#eda285', outline: '#402518', paw: '#f0a98d', pawShade: '#d78b6e', patches: [['rump', '#fbf3e6'], ['saddle', '#3b332c'], ['face', '#fbf3e6']] }
   };
 
@@ -20,9 +20,10 @@
 
   const TORSO = [
     '<circle cx="34" cy="51" r="31"/>',
+    '<ellipse cx="52" cy="50.5" rx="40" ry="31"/>',
     '<ellipse cx="68" cy="51" rx="41" ry="31"/>',
-    '<ellipse cx="106" cy="48" rx="23" ry="21"/>',
-    '<ellipse cx="122" cy="56" rx="12" ry="10"/>'
+    '<ellipse cx="108" cy="47" rx="25" ry="24"/>',
+    '<ellipse cx="122" cy="57" rx="13" ry="12"/>'
   ].join('');
 
   /** 脚。胴の下からは足先だけがちょこんと覗く */
@@ -61,8 +62,8 @@
           '<circle cx="94" cy="19" r="2.4" fill="#ef6f8e"/></g>';
       case 'glasses':
         return '<g class="acc acc-glasses" fill="none" stroke="#2f2a26" stroke-width="2.4">' +
-          '<circle cx="112" cy="42" r="10" fill="#dff2fb" fill-opacity=".55"/>' +
-          '<path d="M102.5,38.5 q-5,-6 -7.5,-11" stroke-linecap="round"/></g>';
+          '<circle cx="112" cy="43" r="11" fill="#dff2fb" fill-opacity=".55"/>' +
+          '<path d="M101.6,39 q-4.4,-6 -6.6,-11.5" stroke-linecap="round"/></g>';
       case 'carrot':
         return '<g class="acc acc-carrot" transform="rotate(18 140 62)">' +
           '<path d="M134,58 L156,64 L134,68 z" fill="#f28c3b"/>' +
@@ -123,12 +124,15 @@
 
     <g class="face">
       <g class="eye">
-        <circle class="eye-open" cx="112" cy="42" r="5.4" fill="#241611"/>
-        <circle class="eye-shine" cx="113.8" cy="40" r="1.9" fill="#ffffff"/>
-        <path class="eye-closed" d="M106.6,42 q5.4,4.6 10.8,0" fill="none" stroke="#241611" stroke-width="2.4" stroke-linecap="round"/>
+        <circle class="eye-open" cx="112" cy="43" r="6.8" fill="#241611"/>
+        <circle class="eye-shine" cx="114.2" cy="40.4" r="2.5" fill="#ffffff"/>
+        <circle class="eye-shine" cx="109.6" cy="46" r="1.2" fill="#ffffff"/>
+        <path class="eye-closed" d="M105.8,43 q6.2,5.2 12.4,0" fill="none" stroke="${p.eyeLine || '#241611'}" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="eye-happy" d="M105.8,46 q6.2,-8.5 12.4,0" fill="none" stroke="${p.eyeLine || '#241611'}" stroke-width="2.6" stroke-linecap="round"/>
       </g>
-      <path class="nose" d="M125,52 h8.6 a2.2,2.2 0 0 1 1.6,3.7 l-4.3,4.5 a2.4,2.4 0 0 1-3.2,0 l-4.3,-4.5 A2.2,2.2 0 0 1 125,52 z" fill="#8f5457"/>
-      <path class="mouth" d="M129.3,60.2 v2.6 M129.3,62.8 q-3.6,3.2 -6.8,.4 M129.3,62.8 q3.2,3 5.6,.4"
+      <ellipse class="cheek" cx="106" cy="56" rx="6" ry="3.8" fill="#ff8f9c" opacity=".5"/>
+      <ellipse class="nose" cx="131" cy="54.2" rx="3.8" ry="2.8" fill="#a8626a"/>
+      <path class="mouth" d="M130,57 v2.2 M130,59.2 q-3.2,3.6 -6.6,.6 M130,59.2 q1.8,2.4 3.8,.8"
             fill="none" stroke="#7d4548" stroke-width="1.7" stroke-linecap="round"/>
     </g>
 

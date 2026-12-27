@@ -148,6 +148,11 @@
 .st-sleep .eye-closed { display: block; }
 .st-sleep .eye-open, .st-sleep .eye-shine { display: none; }
 
+/* なでられているあいだは目を細める（直後に寝ても、こちらを優先） */
+.eye-happy { display: none; }
+.petted .eye-happy { display: block; }
+.petted .eye-open, .petted .eye-shine, .petted .eye-closed { display: none; }
+
 .ear { transform-box: fill-box; transform-origin: 28% 88%; }
 @keyframes moru-ear {
   0%, 86%, 100% { transform: rotate(0deg); }
@@ -158,6 +163,31 @@
   animation: moru-ear var(--ear-dur) infinite;
   animation-delay: var(--ear-delay);
 }
+
+/* ---- なでたときのハート ---- */
+.moru-hearts span {
+  position: absolute;
+  top: 0;
+  color: #ff6f91;
+  line-height: 1;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  opacity: 0;
+}
+/* 吹き出しは中央に出るので、左右に散らす */
+.moru-hearts span:nth-child(1) { left: 4%; }
+.moru-hearts span:nth-child(2) { left: 82%; font-size: 1.25em; }
+.moru-hearts span:nth-child(3) { left: 66%; font-size: 0.8em; }
+@keyframes moru-heart {
+  0%   { opacity: 0; transform: translateY(0) scale(0.3); }
+  20%  { opacity: 1; transform: translateY(-0.5em) scale(1.15) rotate(-8deg); }
+  60%  { opacity: 1; transform: translateY(-1.5em) scale(1) rotate(8deg); }
+  100% { opacity: 0; transform: translateY(-2.4em) scale(0.9) rotate(-6deg); }
+}
+.petted .moru-hearts span { animation: moru-heart 1.2s ease-out both; }
+.petted .moru-hearts span:nth-child(2) { animation-delay: 0.15s; }
+.petted .moru-hearts span:nth-child(3) { animation-delay: 0.35s; }
 
 /* ---- 吹き出し ---- */
 .moru-bubble {

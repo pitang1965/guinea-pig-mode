@@ -30,6 +30,8 @@
   const REACT_MAX    = 3.0;    // カーソルに反応するまでの待ち時間の上限(s)
   const AIM_EPS      = 12;     // これ以下のカーソル移動には反応しない(px)
 
+  const PETTED_TIME  = 1.6;    // なでられて目を細めている時間(s)。moru.css のハートもこの間に消える
+
   const WHEEKS = ['プイプイ！', 'キュイーン', 'ぷぅ〜', 'キュルルル', 'プッププ', 'ごはん！'];
   const HAPPY  = ['♥', 'プイ♪', 'キュン', 'なでなで♪'];
 
@@ -48,7 +50,14 @@
       this.flip.className = 'moru-flip';
       this.bubble = document.createElement('div');
       this.bubble.className = 'moru-bubble';
-      this.el.append(this.flip, this.bubble);
+      this.hearts = document.createElement('div');
+      this.hearts.className = 'moru-hearts';
+      for (let i = 0; i < 3; i++) {
+        const heart = document.createElement('span');
+        heart.textContent = '♥\uFE0E';   // 絵文字ではなく文字として描かせ、CSS の色を効かせる
+        this.hearts.append(heart);
+      }
+      this.el.append(this.flip, this.hearts, this.bubble);
 
       this.x = rand(40, Math.max(80, innerWidth - 160));
       this.y = 0;
@@ -63,6 +72,7 @@
       this.history = [];
       this.keys = { left: false, right: false };
       this.squashTimer = 0;
+      this.pettedTimer = 0;
       this.aimX = null;        // 追いかけている先。反応時間ぶん遅れてカーソルに追いつく
       this.reactTimer = 0;
 
@@ -153,6 +163,7 @@
       this.el.style.setProperty('--walk', (GAIT / m).toFixed(3) + 's');
       this.el.style.setProperty('--run', (GAIT / (m * RUN_CADENCE)).toFixed(3) + 's');
       this.bubble.style.fontSize = clamp(this.h * 0.2, 10, 20) + 'px';
+      this.hearts.style.fontSize = this.h * 0.28 + 'px';
       this.setState(this.state, null);
     }
 
@@ -180,6 +191,14 @@
       void this.el.offsetWidth;
       this.el.classList.add('squash');
       this.squashTimer = 0.28;
+    }
+
+    /** なでられた：目を細めてハートを飛ばす */
+    enjoy() {
+      this.el.classList.remove('petted');
+      void this.el.offsetWidth;
+      this.el.classList.add('petted');
+      this.pettedTimer = PETTED_TIME;
     }
 
     airborne() {
@@ -249,6 +268,7 @@
         this.vx = 0;
         this.vy = -JUMP_V * 0.55;
         this.setState('jump', 0);
+        this.enjoy();
         this.say(pick(HAPPY));
         return;
       }
@@ -366,6 +386,10 @@
       if (this.squashTimer > 0) {
         this.squashTimer -= dt;
         if (this.squashTimer <= 0) this.el.classList.remove('squash');
+      }
+      if (this.pettedTimer > 0) {
+        this.pettedTimer -= dt;
+        if (this.pettedTimer <= 0) this.el.classList.remove('petted');
       }
       if (this.dragging) {
         this.clampToViewport();
