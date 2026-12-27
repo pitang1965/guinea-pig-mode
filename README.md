@@ -76,7 +76,7 @@ tools/                     開発用（アイコン生成・プレビュー・�
 ## 配布用 ZIP を作る
 
 ```bash
-node tools/pack.mjs
+npm run build
 ```
 
 `dist/moru-<version>.zip` ができます。拡張機能の動作に必要なファイルだけが入り、
@@ -96,10 +96,11 @@ Chrome ウェブストアに出す場合もそのまま使えます。
 ## 開発
 
 ```bash
-node tools/make-icons.mjs          # icons/*.png を生成（依存パッケージなし）
-node tools/serve.mjs               # http://localhost:8765 でこのフォルダを配信
+npm run icons    # icons/*.png を生成
+npm run dev      # http://localhost:8765 でこのフォルダを配信
 ```
 
+依存パッケージはないので `npm install` は不要です。
 サーバを起動した状態で、ブラウザから開きます。
 
 - `http://localhost:8765/tools/preview.html` — 毛色・アクセサリー・各状態の一覧

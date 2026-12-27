@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/pack.mjs",
+    "icons": "node tools/make-icons.mjs"
+  }
+}
